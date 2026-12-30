@@ -130,18 +130,19 @@
       <div class="chips" id="filters" role="group" aria-label="Filtrar por elegibilidad"></div>
     </div>
     <div class="scroll"><table>
-      <thead><tr><th>Expediente</th><th>Pasajero</th><th>Vuelo</th><th>Ruta</th><th>Incidencia</th><th class="num">Compensación</th><th>Elegible</th><th>Estado</th><th>Plazo AESA</th></tr></thead>
+      <thead><tr><th>Expediente</th><th>Pasajero</th><th>Vuelo</th><th>Ruta</th><th>Incidencia</th><th class="num">Compensación</th><th>Elegible</th><th>Estado</th><th>Plazo aerolínea</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
   </section>
 
-  <p class="note">Plazo AESA: contador de 14 días desde el envío, con aviso desde el día 12 (según el acuerdo provisional de la reforma 2026, pendiente de confirmación oficial). Datos sintéticos de demostración. Los nombres se muestran abreviados y no se enseñan correos ni teléfonos. El panel lee el CRM publicado como CSV; si no puede conectarse, muestra una copia de ejemplo.</p>
+  <p class="note">Plazo de la aerolínea: TahaAir reclama a la aerolínea en nombre del pasajero; según el acuerdo de reforma de junio de 2026 (aún no aplicable), la aerolínea tendrá 30 días para tramitar y pagar la compensación. El panel cuenta esos 30 días desde la reclamación, avisa desde el día 25 y, si vencen, el caso se escala a AESA. Datos sintéticos de demostración. Los nombres se muestran abreviados y no se enseñan correos ni teléfonos. El panel lee el CRM publicado como CSV; si no puede conectarse, muestra una copia de ejemplo.</p>
 </div>
 
 <script>
 (function () {
   var CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUPe2RMDvJKsmm3UGjtiC1Zd_zVyt2dHbRQI6VAo-r1E2ohCbF-cwQSxkGFgVqxSKMYIKlYcIHGJzR/pub?gid=1875536964&single=true&output=csv";
   var FALLBACK = [{"ID Expediente": "EXP-2026-001", "Nombre Pasajero": "Juan", "Apellidos": "G", "Numero Vuelo": "UX5031", "Vuelo Afectado": "AEA5031", "Aerolinea": "Air Europa", "IATA Origen": "MAD", "IATA Destino": "AGP", "Retraso Llegada Min": "185", "Tipo Incidencia": "delay", "Compensacion EUR": "250", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Enviado a AESA", "Fecha Envio AESA": "2026-10-26"}, {"ID Expediente": "EXP-2026-002", "Nombre Pasajero": "María", "Apellidos": "L", "Numero Vuelo": "VY3456", "Vuelo Afectado": "VLG3456", "Aerolinea": "Vueling", "IATA Origen": "BCN", "IATA Destino": "LHR", "Retraso Llegada Min": "0", "Tipo Incidencia": "cancellation", "Compensacion EUR": "250", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Notificado", "Fecha Envio AESA": ""}, {"ID Expediente": "EXP-2026-003", "Nombre Pasajero": "Ahmed", "Apellidos": "B", "Numero Vuelo": "AT504", "Vuelo Afectado": "AT504", "Aerolinea": "Royal Air Maroc", "IATA Origen": "MAD", "IATA Destino": "CMN", "Retraso Llegada Min": "260", "Tipo Incidencia": "delay", "Compensacion EUR": "250", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Enviado a AESA", "Fecha Envio AESA": "2026-11-03"}, {"ID Expediente": "EXP-2026-004", "Nombre Pasajero": "Elena", "Apellidos": "M", "Numero Vuelo": "IB6250", "Vuelo Afectado": "IB6250", "Aerolinea": "Iberia", "IATA Origen": "MAD", "IATA Destino": "JFK", "Retraso Llegada Min": "375", "Tipo Incidencia": "delay", "Compensacion EUR": "600", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Resuelto", "Fecha Envio AESA": "2026-10-20"}, {"ID Expediente": "EXP-2026-005", "Nombre Pasajero": "Carlos", "Apellidos": "R", "Numero Vuelo": "U21895", "Vuelo Afectado": "U21895", "Aerolinea": "easyJet", "IATA Origen": "MAD", "IATA Destino": "FCO", "Retraso Llegada Min": "110", "Tipo Incidencia": "delay", "Compensacion EUR": "0", "Elegible Compensacion": "NO", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "No aplica", "Fecha Envio AESA": ""}, {"ID Expediente": "EXP-2026-006", "Nombre Pasajero": "Fatima", "Apellidos": "O", "Numero Vuelo": "AF1234", "Vuelo Afectado": "AF1234", "Aerolinea": "Air France", "IATA Origen": "CDG", "IATA Destino": "MAD", "Retraso Llegada Min": "0", "Tipo Incidencia": "cancellation", "Compensacion EUR": "0", "Elegible Compensacion": "NO", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "No aplica", "Fecha Envio AESA": ""}, {"ID Expediente": "EXP-2026-007", "Nombre Pasajero": "Pedro", "Apellidos": "S", "Numero Vuelo": "UX5031", "Vuelo Afectado": "AEA5031", "Aerolinea": "Air Europa", "IATA Origen": "MAD", "IATA Destino": "AGP", "Retraso Llegada Min": "185", "Tipo Incidencia": "delay", "Compensacion EUR": "250", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Doc. Pendiente", "Fecha Envio AESA": ""}, {"ID Expediente": "EXP-2026-008", "Nombre Pasajero": "Anna", "Apellidos": "K", "Numero Vuelo": "LH1806", "Vuelo Afectado": "LH1806", "Aerolinea": "Lufthansa", "IATA Origen": "MAD", "IATA Destino": "FRA", "Retraso Llegada Min": "0", "Tipo Incidencia": "denied_boarding", "Compensacion EUR": "250", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Doc. Completa", "Fecha Envio AESA": ""}, {"ID Expediente": "EXP-2026-009", "Nombre Pasajero": "Mohammed", "Apellidos": "A", "Numero Vuelo": "IB3166", "Vuelo Afectado": "IB3166", "Aerolinea": "Iberia", "IATA Origen": "LHR", "IATA Destino": "MAD", "Retraso Llegada Min": "380", "Tipo Incidencia": "delay", "Compensacion EUR": "250", "Elegible Compensacion": "SÍ", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Escalado", "Fecha Envio AESA": "2026-10-18"}, {"ID Expediente": "EXP-2026-010", "Nombre Pasajero": "Isabelle", "Apellidos": "D", "Numero Vuelo": "IB6401", "Vuelo Afectado": "IB6401", "Aerolinea": "Iberia", "IATA Origen": "MAD", "IATA Destino": "DXB", "Retraso Llegada Min": "0", "Tipo Incidencia": "delay", "Compensacion EUR": "0", "Elegible Compensacion": "PENDIENTE", "Estado Notificacion": "PENDIENTE", "Estado Reclamacion": "Notificado", "Fecha Envio AESA": ""}];
+  FALLBACK.forEach(function (r) { var D = { "EXP-2026-003": ["Reclamado a aerolínea", 31], "EXP-2026-008": ["Reclamado a aerolínea", 25], "EXP-2026-005": ["No aplica"], "EXP-2026-006": ["No aplica"], "EXP-2026-010": ["No aplica"] }; var x = D[r["ID Expediente"]] || ["Pendiente"]; r["Estado Reclamacion"] = x[0]; r["Fecha Reclamacion"] = x[1] ? new Date(Date.now() - x[1] * 864e5).toISOString().slice(0, 10) : ""; delete r["Fecha Envio AESA"]; if (r["ID Expediente"] === "EXP-2026-006") r["Tipo Incidencia"] = "delay"; if (r["ID Expediente"] === "EXP-2026-010") r["Elegible Compensacion"] = "NO"; });
   var TIPOS = { delay: "Retraso", cancellation: "Cancelación", denied_boarding: "Denegación de embarque", downgrade: "Cambio a clase inferior" };
   var data = [], filtro = "todos";
 
@@ -172,7 +173,7 @@
       tipo: r["Tipo Incidencia"], ret: parseInt(r["Retraso Llegada Min"] || "0", 10) || 0,
       comp: parseFloat((r["Compensacion EUR"] || "0").replace(",", ".")) || 0,
       eleg: (r["Elegible Compensacion"] || "").toUpperCase().replace("Í", "I"), estado: (r["Estado Notificacion"] || "").toUpperCase() || "SIN ESTADO",
-      rec: r["Estado Reclamacion"] || "—", envio: r["Fecha Envio AESA"] || ""
+      rec: r["Estado Reclamacion"] || "—", envio: r["Fecha Reclamacion"] || r["Fecha Envio AESA"] || ""
     };
   }
   function dias(d) {
@@ -181,8 +182,8 @@
     return Math.floor((b - a) / 86400000);
   }
   function alerta(d) {
-    var n = dias(d); if (n === null || d.rec !== "Enviado a AESA") return null;
-    return n > 14 ? "venc" : (n >= 12 ? "dia12" : null);
+    var n = dias(d); if (n === null || d.rec !== "Reclamado a aerolínea") return null;
+    return n > 30 ? "venc" : (n >= 25 ? "dia12" : null);
   }
   function eur(n) { return n.toLocaleString("es-ES") + " €"; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -197,14 +198,14 @@
       b.appendChild(r); b.appendChild(t); box.appendChild(b);
     });
   }
-  var SC = { "Notificado": "#6E8BFF", "Doc. Pendiente": "#FFB347", "Doc. Completa": "#B04A9E", "Enviado a AESA": "#FF3347", "Resuelto": "#5ED394", "Escalado": "#FF8A5B", "No aplica": "#A98C90" };
+  var SC = { "Pendiente": "#8FA3B8", "Notificado": "#6E8BFF", "Revisión humana": "#FFD166", "Doc. Pendiente": "#FFB347", "Doc. Completa": "#B04A9E", "Reclamado a aerolínea": "#4FC3F7", "Enviado a AESA": "#FF3347", "Resuelto": "#5ED394", "Escalado": "#FF8A5B", "No aplica": "#A98C90" };
   var COLORS = ["#FF3347", "#FFB347", "#B04A9E", "#5ED394", "#6E8BFF", "#A98C90"];
   function render() {
     var eleg = data.filter(function (d) { return d.eleg === "SI"; });
     var total = eleg.reduce(function (s, d) { return s + d.comp; }, 0);
     var pend = data.filter(function (d) { return alerta(d); }).length;
     var k = document.getElementById("kpis"); k.textContent = "";
-    [[data.length, "casos en el CRM"], [eleg.length, "elegibles para compensación"], [eur(total), "compensación estimada total"], [pend, "alertas de plazo AESA"]].forEach(function (x) {
+    [[data.length, "casos en el CRM"], [eleg.length, "elegibles para compensación"], [eur(total), "compensación estimada total"], [pend, "alertas de plazo"]].forEach(function (x) {
       var d = el("div", "kpi"); d.appendChild(el("strong", "", String(x[0]))); d.appendChild(el("span", "", x[1])); k.appendChild(d);
     });
     bars("bars-tipo", group(eleg, "tipo", function (x) { return x.comp; }).map(function (p) { return [TIPOS[p[0]] || p[0], p[1]]; }), eur);
@@ -235,7 +236,7 @@
       var t3 = el("td"), n = dias(d), al = alerta(d);
       if (n === null) t3.textContent = "—";
       else if (d.rec === "Resuelto") t3.textContent = "Cerrado";
-      else { t3.appendChild(el("div", "", "Día " + n + "/14")); if (al) { var g = el("span", "tag pend", al === "venc" ? "Plazo vencido" : "Avisar hoy"); g.style.color = al === "venc" ? "#FF3347" : "#FFB347"; g.style.borderColor = g.style.color; t3.appendChild(g); } }
+      else { t3.appendChild(el("div", "", "Día " + n + "/30")); if (al) { var g = el("span", "tag pend", al === "venc" ? "Vencido: escalar a AESA" : "Avisar hoy"); g.style.color = al === "venc" ? "#FF3347" : "#FFB347"; g.style.borderColor = g.style.color; t3.appendChild(g); } }
       tr.appendChild(t3); tb.appendChild(tr);
     });
   }
