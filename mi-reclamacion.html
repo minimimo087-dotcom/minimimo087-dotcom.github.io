@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi reclamación · TahaAir</title>
+<meta name="description" content="Página del pasajero de TahaAir: estado de la reclamación CE 261, plazo de la aerolínea, facturas y acciones.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #0A0506; --surface: #150A0C; --surface-2: #1E0D10; --ink: #F6EDED; --muted: #A98C90; --line: #3B1A20;
+    --accent: #FF3347; --accent-ink: #1A0003; --accent-soft: rgba(255,51,71,.14); --signal: #FFB347; --ok: #5ED394; --bad: #FF6B6B;
+    --glow: rgba(255,40,60,.20);
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #F8F0F0; --surface: #FFFFFF; --surface-2: #FCF5F5; --ink: #1E0B0E; --muted: #7A5A5F; --line: #E6CFD2;
+      --accent: #C4112A; --accent-ink: #FFFFFF; --accent-soft: rgba(196,17,42,.09); --signal: #B7790B; --ok: #1B7F4B; --bad: #B3261E;
+      --glow: rgba(196,17,42,.12); color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 45% at 85% 0%, var(--glow), transparent 70%); }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
+  .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  header.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 20px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 800; font-size: 19px; text-decoration: none; margin-inline-end: auto; }
+  .brand svg { width: 24px; height: 24px; color: var(--accent); }
+  .back { text-decoration: none; color: var(--muted); font-size: 14.5px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; }
+  .back:hover { color: var(--ink); border-color: var(--accent); }
+  .title { margin: 22px 0 6px; }
+  .title h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; }
+  .sub { color: var(--muted); max-width: 66ch; margin: 8px 0 0; }
+  .card { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 20px; margin-top: 16px; }
+  .card h2 { font-size: 20px; margin-bottom: 12px; }
+  form.login { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; align-items: end; }
+  label { display: block; font-size: 13.5px; color: var(--muted); margin-bottom: 5px; }
+  input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+  input:focus-visible, button:focus-visible, a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button, a.btn { font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; display: inline-block; text-align: center; }
+  button.ghost, a.btn.ghost { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .err { color: var(--bad); font-size: 14px; min-height: 1.2em; margin: 8px 0 0; }
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; margin-bottom: 18px; }
+  .hero .amount { font-family: var(--font-display); font-size: clamp(40px, 7vw, 64px); font-weight: 800; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
+  .estado { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; margin-bottom: 6px; }
+  .estado i { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
+  .estado.ok i { background: var(--ok); }
+  .estado.no i { background: var(--muted); }
+  ol.steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; counter-reset: s; }
+  ol.steps li { position: relative; padding-top: 34px; font-size: 14px; color: var(--muted); }
+  ol.steps li::before { counter-increment: s; content: counter(s); position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; background: var(--surface-2); }
+  ol.steps li::after { content: ""; position: absolute; top: 13px; left: 32px; right: 4px; height: 2px; background: var(--line); }
+  ol.steps li:last-child::after { display: none; }
+  ol.steps li.done { color: var(--ink); }
+  ol.steps li.done::before { background: var(--ok); border-color: var(--ok); color: #06210F; content: "✓"; }
+  ol.steps li.now { color: var(--ink); font-weight: 600; }
+  ol.steps li.now::before { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .plazo .track { height: 10px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 8px 0 6px; }
+  .plazo .fill { height: 100%; background: var(--ok); }
+  .plazo.aviso .fill { background: var(--signal); }
+  .plazo.vencido .fill { background: var(--bad); }
+  dl.datos { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  dl.datos dt { color: var(--muted); }
+  dl.datos dd { margin: 0; font-weight: 500; }
+  ul.derechos { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  ul.derechos li { display: flex; gap: 10px; align-items: baseline; }
+  ul.derechos li b { flex: 0 0 auto; font-family: var(--font-mono); font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .si { color: var(--ok); } .nosi { color: var(--muted); }
+  .wrap-t { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+  .p-aprobar { color: var(--ok); } .p-revision { color: var(--signal); } .p-rechazar { color: var(--bad); }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .eleccion { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .eleccion button { text-align: left; background: var(--surface-2); color: var(--ink); border-color: var(--line); font-weight: 500; }
+  .eleccion button b { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 4px; }
+  .eleccion button:hover { border-color: var(--accent); }
+  .nota { color: var(--muted); font-size: 13.5px; }
+  .aviso { padding: 10px 12px; border-radius: 6px; background: var(--accent-soft); margin-top: 12px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 720px) {
+    form.login, .hero, .eleccion { grid-template-columns: 1fr; }
+    ol.steps { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+    ol.steps li::after { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>TahaAir</a>
+    <a class="back" href="index.html">← Volver</a>
+  </header>
+
+  <div class="title">
+    <p class="mono">Reglamento (CE) 261/2004 · Página del pasajero</p>
+    <h1>Mi reclamación</h1>
+    <p class="sub">Aquí ves en qué punto está tu reclamación, el plazo de la aerolínea y tus facturas, y puedes actuar. Solo tú lo ves: hace falta el número de expediente y el email con el que te escribimos.</p>
+  </div>
+
+  <section class="card" id="acceso" aria-labelledby="acceso-h">
+    <h2 id="acceso-h">Entra con tus datos</h2>
+    <form class="login" id="f" novalidate>
+      <div><label for="exp">Número de expediente</label><input id="exp" name="exp" placeholder="EXP-2026-001" autocomplete="off" aria-describedby="e"></div>
+      <div><label for="email">Email de contacto</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e"></div>
+      <div><button id="go" type="submit">Ver mi reclamación</button></div>
+    </form>
+    <p class="err" id="e" aria-live="polite"></p>
+  </section>
+
+  <div id="res" hidden>
+    <section class="card" aria-labelledby="estado-h">
+      <p class="mono" id="saludo"></p>
+      <div class="hero">
+        <div>
+          <p class="estado" id="estado-pill"><i></i><span id="estado"></span></p>
+          <h2 id="estado-h" style="font-size:22px;margin-bottom:6px"><span id="estado-texto"></span></h2>
+          <p class="nota" id="canal"></p>
+        </div>
+        <div>
+          <p class="mono">Compensación que reclamamos</p>
+          <p class="amount" id="importe"></p>
+          <p class="nota" id="importe-nota"></p>
+        </div>
+      </div>
+      <ol class="steps" id="pasos" aria-label="Fases de la reclamación">
+        <li>Caso abierto y derecho confirmado</li>
+        <li>Reclamado a la aerolínea</li>
+        <li>Ante AESA, si la aerolínea no paga</li>
+        <li>Compensación cobrada</li>
+      </ol>
+      <div class="plazo" id="plazo" hidden>
+        <p class="mono" style="margin-top:18px">Plazo de la aerolínea</p>
+        <div class="track" role="img" id="plazo-bar"><div class="fill" id="plazo-fill"></div></div>
+        <p class="nota" id="plazo-texto"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="vuelo-h">
+      <h2 id="vuelo-h">Tu vuelo y tus derechos</h2>
+      <dl class="datos" id="vuelo"></dl>
+      <h3 style="font-size:16px;margin:18px 0 10px">Qué te corresponde</h3>
+      <ul class="derechos" id="derechos"></ul>
+    </section>
+
+    <section class="card" id="sec-eleccion" hidden aria-labelledby="eleccion-h">
+      <h2 id="eleccion-h">Te cancelaron el vuelo: ¿qué prefieres?</h2>
+      <p class="nota">Por el art. 8 del reglamento puedes elegir entre que te devuelvan el billete o que te lleven a tu destino en otro vuelo. La compensación es aparte y la seguimos reclamando igual.</p>
+      <div class="eleccion" id="eleccion-botones">
+        <button type="button" data-valor="reembolso"><b>Reembolso del billete</b>Te devuelven lo que pagaste por el trayecto no realizado.</button>
+        <button type="button" data-valor="vuelo_alternativo"><b>Vuelo alternativo</b>Te llevan a tu destino lo antes posible o en la fecha que te venga bien.</button>
+      </div>
+      <p class="aviso" id="eleccion-hecha" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="fact-h">
+      <h2 id="fact-h">Tus facturas de comida, hotel o transporte</h2>
+      <p class="nota" id="fact-vacio" hidden>Todavía no nos has enviado ninguna factura.</p>
+      <div class="wrap-t" id="fact-tabla" hidden>
+        <table>
+          <thead><tr><th>Recibida</th><th>Concepto</th><th>Importe</th><th>Decisión</th><th>Motivo</th></tr></thead>
+          <tbody id="fact-filas"></tbody>
+        </table>
+      </div>
+      <p class="nota" id="fact-total" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="acc-h">
+      <h2 id="acc-h">Qué puedes hacer</h2>
+      <div class="acciones">
+        <a class="btn" id="btn-factura" href="#" hidden>Subir una factura</a>
+        <a class="btn ghost" id="btn-escribir" href="mailto:reclamaciones@tahaair.example">Escribirnos</a>
+        <button class="ghost" type="button" id="btn-salir">Salir</button>
+      </div>
+      <p class="nota" style="margin-top:10px">No tienes que hacer nada más: reclamamos a la aerolínea en tu nombre y te avisaremos por correo de cada paso.</p>
+    </section>
+  </div>
+
+  <footer>Proyecto académico (TFM, EBIS): TahaAir es un servicio ficticio y todos los datos son sintéticos. Información orientativa que no sustituye el asesoramiento jurídico.</footer>
+</div>
+
+<script>
+(() => {
+  const API = "https://n8n.16-192-84-3.sslip.io/webhook/tahaair-mi-reclamacion";
+  const FORM_FACTURAS = "https://n8n.16-192-84-3.sslip.io/form/9fc6b35b-1ab3-4d1b-a387-4eb99518194e";
+  const $ = (id) => document.getElementById(id);
+  const eur = (n) => Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const eur0 = (n) => Number(n || 0).toLocaleString("es-ES") + " €";
+  const fecha = (s) => { if (!s) return "—"; const [y, m, d] = String(s).slice(0, 10).split("-").map(Number); if (!y) return String(s); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+  const TIPO = { delay: "Retraso", cancellation: "Cancelación", denied_boarding: "Denegación de embarque" };
+  const DEC = { aprobar: "Validada", revision: "En revisión", rechazar: "No incluida" };
+  let cred = null;
+
+  // Los datos pueden venir en el enlace del correo (tras #, que no se envía a ningún servidor)
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("exp")) $("exp").value = h.get("exp");
+  if (h.get("email")) $("email").value = h.get("email");
+
+  async function pedir(extra) {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...cred, ...extra }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  function texto(el, t) { el.textContent = t; return el; }
+  function nodo(tag, t, cls) { const e = document.createElement(tag); if (t != null) e.textContent = t; if (cls) e.className = cls; return e; }
+
+  function pintar(d) {
+    $("saludo").textContent = "Hola" + (d.nombre ? ", " + d.nombre : "") + " · Expediente " + d.expediente;
+    texto($("estado"), d.estado);
+    $("estado-pill").className = "estado" + (d.estado === "Resuelto" ? " ok" : d.estado === "No aplica" ? " no" : "");
+    texto($("estado-texto"), d.estado_texto);
+    texto($("canal"), d.canal === "Agencia" ? "Tu caso nos llegó a través de " + d.agencia + ", que te mantendrá informado y te hará llegar la compensación cuando la aerolínea la pague." : "Reclamamos a la aerolínea en tu nombre.");
+    texto($("importe"), d.elegible === "NO" || d.compensacion_eur === 0 ? "0 €" : eur0(d.compensacion_eur));
+    texto($("importe-nota"), d.elegible === "NO" ? "Según los datos del vuelo no hay compensación." : "Importe fijado por el art. 7 según la distancia del vuelo" + (d.total_aprobado ? ", más " + eur(d.total_aprobado) + " de gastos validados." : "."));
+
+    const lis = $("pasos").querySelectorAll("li");
+    lis.forEach((li, i) => { li.classList.toggle("done", d.paso > i + 1 || d.estado === "Resuelto"); li.classList.toggle("now", d.paso === i + 1 && d.estado !== "Resuelto"); });
+    $("pasos").hidden = d.paso === 0;
+
+    const pz = $("plazo");
+    if (d.plazo) {
+      pz.hidden = false;
+      const dia = Math.max(0, d.plazo.dia), pct = Math.min(100, 100 * dia / d.plazo.total);
+      $("plazo-fill").style.width = pct + "%";
+      pz.className = "plazo" + (d.plazo.vencido ? " vencido" : dia >= 25 ? " aviso" : "");
+      $("plazo-bar").setAttribute("aria-label", "Día " + dia + " de " + d.plazo.total);
+      texto($("plazo-texto"), d.plazo.vencido
+        ? "Día " + dia + " de 30: la aerolínea no ha pagado a tiempo, así que llevamos tu caso a AESA."
+        : "Día " + dia + " de 30. Según el acuerdo de reforma de 2026, la aerolínea tiene hasta el " + fecha(d.plazo.limite) + " para pagar o explicar por qué no paga.");
+    } else pz.hidden = true;
+
+    const v = $("vuelo"); v.replaceChildren();
+    [["Vuelo", (d.vuelo.numero || "—") + " · " + (d.vuelo.aerolinea || "")], ["Ruta", (d.vuelo.origen || "") + " → " + (d.vuelo.destino || "")], ["Fecha", fecha(d.vuelo.fecha)],
+     ["Incidencia", (TIPO[d.incidencia.tipo] || d.incidencia.tipo) + (d.incidencia.tipo === "delay" ? " de " + d.incidencia.retraso_min + " min en la llegada" : "")],
+     ["Aviso enviado", d.fecha_aviso ? fecha(d.fecha_aviso) : "—"]].forEach(([k, val]) => { v.append(nodo("dt", k), nodo("dd", val)); });
+
+    const der = $("derechos"); der.replaceChildren();
+    const fila = (ok, t, s) => { const li = nodo("li"); li.append(nodo("b", ok ? "Sí" : "No", ok ? "si" : "nosi"), nodo("span", t + (s ? " — " + s : ""))); der.append(li); };
+    fila(d.compensacion_eur > 0 && d.elegible !== "NO", "Compensación económica (art. 7)", d.compensacion_eur > 0 ? eur0(d.compensacion_eur) : "");
+    fila(d.derechos.comida, "Comida y bebida mientras esperabas (art. 9)", d.derechos.comida ? "si pagaste tú, sube la factura" : "");
+    fila(d.derechos.hotel, "Hotel y transporte si tuviste que pasar la noche (art. 9)", "");
+    fila(d.derechos.elegir_art8, "Reembolso o vuelo alternativo (art. 8)", d.derechos.elegir_art8 ? "elige abajo" : "");
+
+    const se = $("sec-eleccion");
+    se.hidden = !d.derechos.elegir_art8;
+    if (d.derechos.elegir_art8) {
+      const hecha = $("eleccion-hecha");
+      $("eleccion-botones").hidden = !!d.eleccion;
+      hecha.hidden = !d.eleccion;
+      if (d.eleccion) texto(hecha, "Elegiste " + (d.eleccion.valor === "reembolso" ? "el reembolso del billete" : "un vuelo alternativo") + " el " + fecha(d.eleccion.fecha) + ". Si quieres cambiarlo, escríbenos.");
+    }
+
+    const fs = d.facturas || [];
+    $("fact-vacio").hidden = fs.length > 0; $("fact-tabla").hidden = fs.length === 0; $("fact-total").hidden = fs.length === 0;
+    const tb = $("fact-filas"); tb.replaceChildren();
+    fs.forEach((f) => {
+      const tr = nodo("tr");
+      const p = nodo("span", DEC[f.decision] || f.decision || "—", "pill p-" + f.decision);
+      const tdp = nodo("td"); tdp.append(p);
+      tr.append(nodo("td", fecha(f.recibida)), nodo("td", f.concepto), nodo("td", f.moneda && f.moneda !== "EUR" ? eur(f.importe).replace(" €", " " + f.moneda) : eur(f.importe), "num"), tdp, nodo("td", f.motivo, "nota"));
+      tb.append(tr);
+    });
+    texto($("fact-total"), "Gastos validados que reclamamos junto con tu compensación: " + eur(d.total_aprobado) + ".");
+
+    const bf = $("btn-factura");
+    bf.hidden = !(d.derechos.comida || d.derechos.hotel);
+    bf.href = FORM_FACTURAS + "?" + encodeURIComponent("Número de expediente") + "=" + encodeURIComponent(d.expediente) + "&" + encodeURIComponent("Email de contacto") + "=" + encodeURIComponent(cred.email);
+    $("btn-escribir").href = "mailto:reclamaciones@tahaair.example?subject=" + encodeURIComponent("Expediente " + d.expediente);
+
+    $("res").hidden = false; $("acceso").hidden = true;
+  }
+
+  $("f").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const exp = $("exp").value.trim().toUpperCase(), email = $("email").value.trim();
+    if (!/^EXP-\d{4}-\d{3}$/.test(exp)) { texto($("e"), "Escribe el número de expediente tal como aparece en el correo (por ejemplo, EXP-2026-001)."); $("exp").focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+$/.test(email)) { texto($("e"), "Escribe el email con el que te escribimos."); $("email").focus(); return; }
+    texto($("e"), ""); $("go").disabled = true; $("go").textContent = "Buscando…";
+    cred = { expediente: exp, email };
+    try {
+      const d = await pedir({ accion: "ver" });
+      if (!d.ok) { texto($("e"), d.mensaje || "No encontramos tu expediente."); cred = null; }
+      else { pintar(d); history.replaceState(null, "", location.pathname); }
+    } catch (e) { texto($("e"), "No hemos podido conectar. Inténtalo de nuevo en unos minutos."); cred = null; }
+    finally { $("go").disabled = false; $("go").textContent = "Ver mi reclamación"; }
+  });
+  ["exp", "email"].forEach((i) => $(i).addEventListener("input", () => texto($("e"), "")));
+
+  document.querySelectorAll("#eleccion-botones button").forEach((b) => b.addEventListener("click", async () => {
+    const valor = b.dataset.valor;
+    document.querySelectorAll("#eleccion-botones button").forEach((x) => (x.disabled = true));
+    try { const d = await pedir({ accion: "eleccion", valor }); if (d.ok) pintar(d); }
+    catch (e) { texto($("eleccion-hecha"), "No hemos podido guardar tu elección. Inténtalo de nuevo."); $("eleccion-hecha").hidden = false; }
+    finally { document.querySelectorAll("#eleccion-botones button").forEach((x) => (x.disabled = false)); }
+  }));
+
+  $("btn-salir").addEventListener("click", () => { cred = null; $("res").hidden = true; $("acceso").hidden = false; $("email").value = ""; $("exp").focus(); });
+})();
+</script>
+</body>
+</html>
